@@ -1,0 +1,26 @@
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #182337;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+
+p {
+  text-align: center;
+}
+
+button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+main > div[aria-hidden] {
+  height: 1px;
+}

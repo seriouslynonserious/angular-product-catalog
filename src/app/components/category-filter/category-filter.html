@@ -1,0 +1,12 @@
+<label for="category">Category </label>
+<select id="category" #category (change)="categoryChange.emit(category.value)">
+  <option value="">All categories</option>
+  @for (item of categories(); track item) {
+    <option [value]="item">{{ item.replaceAll('-', ' ') }}</option>
+  }
+</select>
+@if (failed()) {
+  <p role="alert">
+    Could not load categories. <button (click)="loadCategories()">Retry categories</button>
+  </p>
+}

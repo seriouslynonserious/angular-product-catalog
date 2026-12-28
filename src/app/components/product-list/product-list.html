@@ -1,0 +1,21 @@
+<main>
+  <h1>Products</h1>
+  <app-category-filter (categoryChange)="changeCategory($event)" />
+  <div class="grid">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+  <p role="status" aria-live="polite">
+    @if (loading()) {
+      {{ products().length ? 'Loading more products…' : 'Loading products…' }}
+    } @else if (finished()) {
+      {{ products().length ? 'End of list' : 'No products found' }}
+    }
+  </p>
+  @if (failed()) {
+    <p role="alert">Could not load products. <button (click)="loadProducts()">Retry</button></p>
+  } @else if (!loading() && !finished()) {
+    <div #bottom aria-hidden="true"></div>
+  }
+</main>

@@ -1,0 +1,9 @@
+<article>
+  <img loading="lazy" [src]="product().thumbnail" [alt]="product().title" />
+  <h2>{{ product().title }}</h2>
+  <div class="details">
+    <strong>{{ product().price | currency }}</strong>
+    <span><span aria-hidden="true">★</span> Rating {{ product().rating }}/5</span>
+  </div>
+  <small>{{ product().availabilityStatus }}</small>
+</article>
