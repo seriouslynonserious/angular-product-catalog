@@ -17,6 +17,7 @@ export class ProductService {
       params: {
         limit: 12,
         skip,
+        // Request only the card fields. DummyJSON includes the product ID automatically.
         select: 'title,thumbnail,price,rating,availabilityStatus',
       },
     });

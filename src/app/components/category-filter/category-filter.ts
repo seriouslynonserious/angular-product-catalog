@@ -10,6 +10,7 @@ import { ProductService } from '../../services/product.service';
 export class CategoryFilter {
   private readonly service = inject(ProductService);
   private readonly destroyRef = inject(DestroyRef);
+  // The list owns pagination. An empty selection tells it to show all categories.
   readonly categoryChange = output<string>();
   readonly categories = signal<string[]>([]);
   readonly failed = signal(false);

@@ -35,14 +35,17 @@ export class ProductList {
   private readonly bottom = viewChild<ElementRef>('bottom');
 
   constructor() {
+    // Fetch live data in the browser so prerendering can run without the API.
     afterNextRender(() => {
       this.loadProducts();
     });
 
+    // The template removes the bottom marker while loading and recreates it for the next batch.
     effect((onCleanup) => {
       const bottom = this.bottom();
       if (!bottom || typeof IntersectionObserver === 'undefined') return;
       const observer = new IntersectionObserver(([entry]) => {
+        // Ignore callbacks queued for a marker that has since been removed.
         if (entry.isIntersecting && bottom === this.bottom()) this.loadProducts();
       });
       observer.observe(bottom.nativeElement);
@@ -51,6 +54,7 @@ export class ProductList {
   }
 
   changeCategory(category: string) {
+    // Cancel the previous request so late results cannot mix two categories.
     this.productRequest?.unsubscribe();
     this.category = category;
     this.products.set([]);
@@ -63,12 +67,14 @@ export class ProductList {
     if (this.loading() || this.finished()) return;
     this.loading.set(true);
     this.failed.set(false);
+    // Only successful batches add cards, so a retry uses the same offset.
     this.productRequest = this.service
       .getProducts(this.category, this.products().length)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ products, total }) => {
           this.products.update((current) => [...current, ...products]);
+          // An empty page also stops scrolling if the API total is stale.
           this.finished.set(!products.length || this.products().length >= total);
           this.loading.set(false);
         },
